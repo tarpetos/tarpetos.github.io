@@ -9,9 +9,7 @@ const LANG_COLORS = {
 };
 
 const ICON = {
-  star: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg>',
   fork: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.3a1.3 1.3 0 1 0-2.5 0 1.3 1.3 0 0 0 2.5 0zm0 2.4v.6c0 .4.3.7.7.7h4.6c.4 0 .7-.3.7-.7v-.6a2.8 2.8 0 1 1 1.5 0v.6c0 1.2-1 2.2-2.2 2.2H8.8v1.8a2.8 2.8 0 1 1-1.5 0V8.5H5.7c-1.2 0-2.2-1-2.2-2.2v-.6a2.8 2.8 0 1 1 1.5 0zm7.5-2.4a1.3 1.3 0 1 0-2.5 0 1.3 1.3 0 0 0 2.5 0zM8 11.5a1.3 1.3 0 1 0 0 2.5 1.3 1.3 0 0 0 0-2.5z"/></svg>',
-  download: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.3 1h1.5v7.4l2.6-2.6 1 1L8 11.2 3.6 6.8l1-1 2.7 2.6zM2 13.5h12V15H2z"/></svg>',
   tag: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2.5C1 1.7 1.7 1 2.5 1h4.4c.4 0 .8.2 1.1.4l6.6 6.6c.6.6.6 1.5 0 2.1l-4.4 4.4c-.6.6-1.5.6-2.1 0L1.4 7.9C1.2 7.7 1 7.3 1 6.9zm3.5 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>',
 };
 
@@ -106,9 +104,9 @@ function lang(p) {
 }
 
 function metaRow(p) {
-  const parts = [`<span title="GitHub stars">${ICON.star}${stat(`${p.repo}.starsExact`, exact(p.stars))}</span>`];
+  const parts = [`<span title="GitHub stars"><span class="emoji" aria-hidden="true">⭐</span>${stat(`${p.repo}.starsExact`, exact(p.stars))}</span>`];
   if (p.forks) parts.push(`<span title="Forks">${ICON.fork}${stat(`${p.repo}.forksExact`, exact(p.forks))}</span>`);
-  if (p.downloads) parts.push(`<span title="Release downloads">${ICON.download}${stat(`${p.repo}.downloadsExact`, exact(p.downloads))}</span>`);
+  if (p.downloads) parts.push(`<span title="Release downloads"><span class="emoji" aria-hidden="true">⬇️</span>${stat(`${p.repo}.downloadsExact`, exact(p.downloads))}</span>`);
   if (p.tag) parts.push(`<span title="Latest release">${ICON.tag}${stat(`${p.repo}.tag`, p.tag)}</span>`);
   if (p.language) parts.push(lang(p));
   return `<div class="meta">${parts.join("")}</div>`;
@@ -143,7 +141,7 @@ function cardHtml(p) {
   <strong>${esc(p.name)}</strong>
   ${desc}
   ${topics ? `<div class="chips">${topics}</div>` : ""}
-  <div class="meta">${lang(p)}${p.stars ? `<span>${ICON.star}${stat(`${p.repo}.starsExact`, exact(p.stars))}</span>` : ""}<span>updated ${esc(prettyDate(p.pushed))}</span></div>
+  <div class="meta">${lang(p)}${p.stars ? `<span><span class="emoji" aria-hidden="true">⭐</span>${stat(`${p.repo}.starsExact`, exact(p.stars))}</span>` : ""}<span>updated ${esc(prettyDate(p.pushed))}</span></div>
 </a>`;
 }
 

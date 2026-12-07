@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper,sans]{moderncv}
+
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+
+\usepackage[left=1.1cm, right=1.1cm, top=0.9cm, bottom=0.9cm]{geometry}
+\setlength{\hintscolumnwidth}{2.7cm}
+\usepackage{enumitem}
+\setlist[itemize]{label=-, itemsep=1pt, topsep=2pt, parsep=0pt, leftmargin=1em}
+\nopagenumbers{}
+
+\name{Taras}{Hevlich}
+\title{Data Engineer | Python Backend}
+\address{Prague, Czech Republic}{}{}
+\email{hevlichtaras@gmail.com}
+\social[linkedin]{thevlich}
+\social[github]{tarpetos}
+
+% Numbers from GitHub, written by scripts/build.mjs: \ghstat{mimvox.stars} and so on.
+\newcommand{\ghstat}[1]{\csname ghstat:#1\endcsname}
+\input{generated/stats.tex}
+
+\begin{document}
+\makecvtitle
+
+\vspace{-2.2em}
+
+\section{Summary}
+Data and backend engineer with 4+ years of production Python at Ajax Systems, the last two building and owning a production data platform end to end: Airflow, PySpark on AWS, a Parquet data lake on S3 and a heavily optimised PostgreSQL warehouse. Cut factory statistics generation from several days to a few minutes. Before that, built async test frameworks and FastAPI services for hardware teams. Now building open-source desktop apps with AI coding agents: the voice-cloning app Mimvox, launched in November 2026, has \textbf{\ghstat{mimvox.stars} GitHub stars and \ghstat{mimvox.downloads} downloads}. Based in Prague, authorised to work in the Czech Republic.
+
+\section{Technical Skills}
+\cvitem{Data Engineering}{Apache Airflow, PySpark / Apache Spark, ETL/ELT, Parquet, data lake and warehouse design, data modelling}
+\cvitem{Languages}{Python (advanced, OOP, asyncio, multiprocessing), SQL (query optimisation, PL/pgSQL), C/C++ (familiar)}
+\cvitem{Databases}{PostgreSQL, Snowflake (proof of concept), MySQL, MongoDB, Redis}
+\cvitem{AI Tooling}{Claude Code and AI coding agents (requirements, testing, releases)}
+\cvitem{Cloud \& DevOps}{AWS (compute clusters, S3), Docker, Jenkins CI/CD, Git, Linux}
+\cvitem{Backend}{FastAPI, Pydantic, gRPC, REST, Pytest, Behave (BDD)}
+
+\section{Open-Source Projects}
+% Projects and numbers come from GitHub: run `node scripts/build.mjs` first.
+\input{generated/projects.tex}
+
+\section{Professional Experience}
+\cventry{03.2024--06.2026}{Data Engineer}{Ajax Systems}{Kyiv}{}{
+\begin{itemize}
+  \item Replaced a legacy Django ORM reporting setup with Airflow ETL/ELT pipelines, cutting factory production statistics generation from \textbf{several days to a few minutes} and removing report timeouts under load.
+  \item Owned the pipeline end to end, from design and implementation to monitoring and support; the reports were used daily by production managers and analysts.
+  \item Wrote custom Airflow DAGs that extract and denormalise manufacturing data from MySQL in 5-minute micro-batches and weekly full batches.
+  \item Built PySpark transformations and aggregations on AWS compute clusters over \textbf{30M+ operational records}.
+  \item Designed the S3 data lake layout: partitioned Parquet files of 50--200 MB with strict column schemas for downstream consumers.
+  \item Loaded the results into a PostgreSQL data warehouse and wrote heavily optimised queries and SQL functions (indexing, native JSON processing) so the heaviest reports return in seconds.
+  \item Proposed and ran a Snowflake proof of concept as a replacement for the PostgreSQL warehouse; compared query performance and cost, and the migration was not adopted on cost grounds.
+\end{itemize}
+}
+
+\cventry{04.2022--03.2024}{Software Engineer, Test Automation}{Ajax Systems}{Kyiv}{}{
+\begin{itemize}
+  \item Built and solely owned the SmartHome part of an async test framework for Ajax's proprietary radio protocol: \textbf{about 2,000 tests} on real hardware in Jenkins, saving roughly a week of manual testing per regression cycle.
+  \item Wrote a firmware-update stress tool that ran updates in a loop across device fleets (up to 20,000 runs per device) with full logging and automatic error detection; it led to a hardware root cause found together with firmware developers.
+  \item In a team of four, built an E2E BDD platform for IP cameras and NVRs from scratch, letting manual testers write and run several hundred tests themselves and saving 2--3 days per regression cycle.
+  \item Developed the camera interaction library behind it (gRPC, WebRTC, RTSP, SSH, UART) and patched the aiortc library to keep encoded media packets in RAM for high-load stream processing.
+  \item Built a video analysis module (PyAV, OpenCV, NumPy, SciPy) for on-the-fly RTSP stream and image validation, and wrapped internal tools as FastAPI services shipped in Docker.
+\end{itemize}
+}
+
+\section{Education and Languages}
+\cventry{2020--2025}{BSc and MSc, Computer Science}{Igor Sikorsky Kyiv Polytechnic Institute (KPI)}{}{}{}
+
+\cvitem{Languages}{English (B2), Ukrainian (native), Russian (fluent)}
+
+\end{document}

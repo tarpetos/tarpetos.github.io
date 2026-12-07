@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taras Hevlich · Data Engineer, Python Backend</title>
+<meta name="description" content="Taras Hevlich: data and backend engineer in Prague. Airflow, PySpark, AWS, PostgreSQL, FastAPI. Creator of Mimvox, an open-source voice cloning app.">
+<meta property="og:title" content="Taras Hevlich · Data Engineer, Python Backend">
+<meta property="og:description" content="Data and backend engineer in Prague. Airflow, PySpark, AWS, PostgreSQL, FastAPI. Creator of Mimvox.">
+<meta property="og:url" content="https://hevlich.com/">
+<meta property="og:image" content="https://github.com/tarpetos.png?size=400">
+<link rel="canonical" href="https://hevlich.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232b5fd9%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22system-ui,sans-serif%22 font-size=%2228%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3ETH%3C/text%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Apply a saved theme before first paint; without one the system setting wins.
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f8fb; --fg: #18202e; --muted: #5b6577; --line: #e2e7ef;
+    --accent: #2b5fd9; --accent-soft: #e8efff; --ok: #1f9d55; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 6px 20px rgba(16,24,40,.06);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1116; --surface: #151a22; --fg: #e6e9ef; --muted: #98a1b2; --line: #252c38;
+    --accent: #7aa2ff; --accent-soft: #1a2440; --ok: #3ccf7a; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1116; --surface: #151a22; --fg: #e6e9ef; --muted: #98a1b2; --line: #252c38;
+      --accent: #7aa2ff; --accent-soft: #1a2440; --ok: #3ccf7a; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.62 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  main { max-width: 900px; margin: 0 auto; padding: 56px 24px 64px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+  .avatar { width: 124px; height: 124px; border-radius: 50%; object-fit: cover; background: var(--surface);
+            box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line); }
+  h1 { margin: 0; font-size: 2.6rem; letter-spacing: -0.025em; line-height: 1.08; }
+  .role { margin: 6px 0 0; font-size: 1.18rem; color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 4px 12px;
+            border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .86rem; color: var(--muted); }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+  .contacts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 0; font-size: .95rem; }
+  .contacts a, .contacts span { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
+  .contacts a:hover { color: var(--accent); text-decoration: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 9px;
+         border: 1px solid var(--line); color: var(--fg); font-weight: 600; font-size: .94rem; background: var(--bg); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  :root[data-theme="dark"] .btn.primary { color: #0b1020; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0b1020; } }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  .theme { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+           border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer;
+           display: grid; place-items: center; font-size: 17px; }
+  .theme:hover { color: var(--fg); }
+
+  /* Key numbers */
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 40px 0 8px; }
+  .num { padding: 16px 16px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .num b { display: block; font-size: 1.65rem; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .num > span { display: block; margin-top: 4px; color: var(--muted); font-size: .86rem; line-height: 1.35; }
+  .num.live b::after { content: "live"; margin-left: 8px; vertical-align: middle; font-size: .62rem; font-weight: 600;
+                       letter-spacing: .08em; text-transform: uppercase; color: var(--ok); }
+
+  /* Sections */
+  h2 { display: flex; align-items: center; gap: 14px; font-size: .78rem; text-transform: uppercase;
+       letter-spacing: .14em; color: var(--muted); margin: 52px 0 18px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .summary { font-size: 1.04rem; margin: 0; }
+  .entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+  .entry-head h3 { margin: 0; font-size: 1.12rem; }
+  .when { color: var(--muted); font-size: .9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  ul { margin: 10px 0 0; padding-left: 1.1em; }
+  li { margin: 5px 0; }
+  li::marker { color: var(--muted); }
+
+  /* Projects */
+  .projects { display: grid; gap: 20px; }
+  .project { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
+  .shot { display: block; background: #0b0f17; }
+  @media (min-width: 820px) {
+    .project.has-shot { display: grid; grid-template-columns: 44% 1fr; }
+    .project.has-shot .shot { display: flex; align-items: center; }
+  }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; transition: transform .4s; }
+  .shot:hover img { transform: scale(1.015); }
+  .project-body { padding: 18px 22px 20px; }
+  .project-body h3 { font-size: 1.3rem; }
+  .project-body h3 a { color: var(--fg); }
+  .tagline { margin: 2px 0 0; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; color: var(--muted);
+          font-size: .88rem; font-variant-numeric: tabular-nums; }
+  .meta > span { display: inline-flex; align-items: center; gap: 5px; }
+  .lang i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .links a { padding: 5px 12px; border-radius: 8px; background: var(--accent-soft); font-size: .88rem; font-weight: 600; }
+  .links a:hover { text-decoration: none; filter: brightness(1.05); }
+  h3.sub { font-size: .95rem; margin: 18px 0 0; color: var(--muted); font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .card { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--line);
+          border-radius: 12px; color: var(--fg); transition: border-color .15s, transform .15s; }
+  .card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+  .card p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+  .card .meta { margin-top: auto; padding-top: 4px; font-size: .82rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+          font-size: .82rem; color: var(--fg); }
+
+  /* Experience timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .job { position: relative; margin-bottom: 34px; }
+  .job:last-child { margin-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: -28px; top: 7px; width: 14px; height: 14px; border-radius: 50%;
+                 background: var(--bg); border: 3px solid var(--accent); }
+  .job .org { color: var(--muted); font-weight: 500; }
+  .highlight { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft);
+               border-left: 3px solid var(--accent); font-size: .96rem; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 170px 1fr; gap: 14px 20px; align-items: baseline; }
+  .skills dt { color: var(--muted); font-size: .92rem; }
+  .skills dd { margin: 0; }
+
+  .edu { display: grid; gap: 10px; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 56px;
+           padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+
+  @media (max-width: 860px) { .numbers { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) {
+    main { padding-top: 40px; }
+    .hero { gap: 16px; align-items: start; }
+    .avatar { width: 72px; height: 72px; }
+    h1 { font-size: 1.85rem; padding-right: 36px; }
+    .role { font-size: 1.05rem; }
+    .num { padding: 14px 12px 12px; }
+    .num b { font-size: 1.15rem; white-space: nowrap; }
+    .numbers { grid-template-columns: repeat(2, 1fr); }
+    .skills { grid-template-columns: 1fr; gap: 6px; }
+    .skills dt { margin-top: 10px; }
+    .project-body { padding: 16px 16px 18px; }
+  }
+  @media print {
+    .theme, .actions, .shot, .links, h3.sub, .cards, footer { display: none !important; }
+    main { padding: 0; max-width: none; }
+    .project { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<button class="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1.5v11a5.5 5.5 0 0 1 0-11z"/></svg></button>
+<main>
+  <header class="hero">
+    <img class="avatar" src="https://github.com/tarpetos.png?size=248" alt="Taras Hevlich" width="124" height="124">
+    <div>
+      <h1>Taras Hevlich</h1>
+      <p class="role">Data Engineer · Python Backend</p>
+      <span class="status"><i></i>Open to data engineering and Python backend roles · Prague or remote</span>
+    </div>
+  </header>
+
+  <div class="contacts">
+    <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0zm0 7.7a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg>Prague, Czech Republic</span>
+    <a href="mailto:hevlichtaras@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5h-13C.7 13 0 12.3 0 11.5v-7C0 3.7.7 3 1.5 3zm.3 1.5L8 8.6l6.2-4.1zm12.7 1.4L8.4 10a.8.8 0 0 1-.8 0L1.5 5.9v5.6h13z"/></svg>hevlichtaras@gmail.com</a>
+    <a href="https://www.linkedin.com/in/thevlich/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 0H2.4C1.1 0 0 1.1 0 2.4v11.2C0 14.9 1.1 16 2.4 16h11.2c1.3 0 2.4-1.1 2.4-2.4V2.4C16 1.1 14.9 0 13.6 0zM4.9 13.6H2.6V6.1h2.3zM3.7 5.1a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7zm9.9 8.5h-2.3V10c0-.9 0-2-1.2-2s-1.4 1-1.4 2v3.7H6.4V6.1h2.2v1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6z"/></svg>linkedin.com/in/thevlich</a>
+    <a href="https://github.com/tarpetos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>github.com/tarpetos</a>
+  </div>
+  <div class="actions">
+    <a class="btn primary" href="Taras_Hevlich_CV.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.3 1h1.5v7.4l2.6-2.6 1 1L8 11.2 3.6 6.8l1-1 2.7 2.6zM2 13.5h12V15H2z"/></svg>Download CV (PDF)</a>
+    <a class="btn" href="mailto:hevlichtaras@gmail.com">Email me</a>
+    <a class="btn" href="#projects">Open-source projects</a>
+  </div>
+
+  <section class="numbers" aria-label="Key numbers">
+    <div class="num"><b>4+ years</b><span>production Python at Ajax Systems</span></div>
+    <div class="num"><b>few minutes</b><span>factory report generation, down from several days</span></div>
+    <div class="num live"><b><span data-stat="mimvox.stars">1.3k+</span></b><span>GitHub stars on Mimvox, my open-source app</span></div>
+    <div class="num live"><b><span data-stat="mimvox.downloads">10k+</span></b><span>Mimvox downloads since November 2026</span></div>
+  </section>
+
+  <h2>Summary</h2>
+  <p class="summary">Data and backend engineer with 4+ years of production Python at Ajax Systems, the last two building and owning a production data platform end to end: Airflow, PySpark on AWS, a Parquet data lake on S3 and a heavily optimised PostgreSQL warehouse. Cut factory statistics generation from <strong>several days to a few minutes</strong>. Before that, built async test frameworks and FastAPI services for hardware teams. Now building open-source desktop apps with AI coding agents: the voice-cloning app Mimvox, launched in November 2026, has <strong><span data-stat="mimvox.stars">1.3k+</span> GitHub stars and <span data-stat="mimvox.downloads">10k+</span> downloads</strong>. Based in Prague, authorised to work in the Czech Republic.</p>
+
+  <h2>Professional experience</h2>
+  <div class="timeline">
+    <article class="job">
+      <div class="entry-head">
+        <h3>Data Engineer <span class="org">· Ajax Systems, Kyiv</span></h3>
+        <span class="when">03.2024 – 06.2026</span>
+      </div>
+      <p class="highlight">Replaced a legacy Django ORM reporting setup with Airflow ETL/ELT pipelines, cutting factory production statistics generation from <strong>several days to a few minutes</strong> and removing report timeouts under load.</p>
+      <ul>
+        <li>Owned the pipeline end to end, from design and implementation to monitoring and support; the reports were used daily by production managers and analysts.</li>
+        <li>Wrote custom Airflow DAGs that extract and denormalise manufacturing data from MySQL in 5-minute micro-batches and weekly full batches.</li>
+        <li>Built PySpark transformations and aggregations on AWS compute clusters over <strong>30M+ operational records</strong>.</li>
+        <li>Designed the S3 data lake layout: partitioned Parquet files of 50–200 MB with strict column schemas for downstream consumers.</li>
+        <li>Loaded the results into a PostgreSQL data warehouse and wrote heavily optimised queries and SQL functions (indexing, native JSON processing) so the heaviest reports return in seconds.</li>
+        <li>Proposed and ran a Snowflake proof of concept as a replacement for the PostgreSQL warehouse; compared query performance and cost, and the migration was not adopted on cost grounds.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <div class="entry-head">
+        <h3>Software Engineer, Test Automation <span class="org">· Ajax Systems, Kyiv</span></h3>
+        <span class="when">04.2022 – 03.2024</span>
+      </div>
+      <p class="highlight">Built and solely owned the SmartHome part of an async test framework for Ajax's proprietary radio protocol: <strong>about 2,000 tests</strong> on real hardware in Jenkins, saving roughly a week of manual testing per regression cycle.</p>
+      <ul>
+        <li>Wrote a firmware-update stress tool that ran updates in a loop across device fleets (up to 20,000 runs per device) with full logging and automatic error detection; it led to a hardware root cause found together with firmware developers.</li>
+        <li>In a team of four, built an E2E BDD platform for IP cameras and NVRs from scratch, letting manual testers write and run several hundred tests themselves and saving 2–3 days per regression cycle.</li>
+        <li>Developed the camera interaction library behind it (gRPC, WebRTC, RTSP, SSH, UART) and patched the aiortc library to keep encoded media packets in RAM for high-load stream processing.</li>
+        <li>Built a video analysis module (PyAV, OpenCV, NumPy, SciPy) for on-the-fly RTSP stream and image validation, and wrapped internal tools as FastAPI services shipped in Docker.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2>Open-source projects</h2>
+  <section id="projects"><!--projects-->
+    <p><a href="https://github.com/tarpetos/mimvox">Mimvox</a> and <a href="https://github.com/tarpetos/fractique">Fractique</a> on GitHub.</p>
+  <!--/projects--></section>
+
+  <h2>Technical skills</h2>
+  <dl class="skills">
+    <dt>Data engineering</dt><dd class="chips"><span class="chip">Apache Airflow</span><span class="chip">PySpark / Apache Spark</span><span class="chip">ETL/ELT</span><span class="chip">Parquet</span><span class="chip">Data lake and warehouse design</span><span class="chip">Data modelling</span></dd>
+    <dt>Languages</dt><dd class="chips"><span class="chip">Python: advanced, OOP, asyncio, multiprocessing</span><span class="chip">SQL: query optimisation, PL/pgSQL</span><span class="chip">C/C++ (familiar)</span></dd>
+    <dt>Databases</dt><dd class="chips"><span class="chip">PostgreSQL</span><span class="chip">Snowflake (proof of concept)</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span></dd>
+    <dt>Backend</dt><dd class="chips"><span class="chip">FastAPI</span><span class="chip">Pydantic</span><span class="chip">gRPC</span><span class="chip">REST</span><span class="chip">Pytest</span><span class="chip">Behave (BDD)</span></dd>
+    <dt>Cloud &amp; DevOps</dt><dd class="chips"><span class="chip">AWS (compute clusters, S3)</span><span class="chip">Docker</span><span class="chip">Jenkins CI/CD</span><span class="chip">Git</span><span class="chip">Linux</span></dd>
+    <dt>AI tooling</dt><dd class="chips"><span class="chip">Claude Code and AI coding agents: requirements, testing, releases</span></dd>
+  </dl>
+
+  <h2>Education and languages</h2>
+  <div class="edu">
+    <div class="entry-head">
+      <h3>BSc and MSc, Computer Science <span class="org">· Igor Sikorsky Kyiv Polytechnic Institute (KPI)</span></h3>
+      <span class="when">2020 – 2025</span>
+    </div>
+    <div class="chips"><span class="chip">English (B2)</span><span class="chip">Ukrainian (native)</span><span class="chip">Russian (fluent)</span></div>
+  </div>
+
+  <footer><span>Taras Hevlich · Prague</span><span id="updated"><!--updated--><!--/updated--></span></footer>
+</main>
+<script>
+  document.querySelector(".theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  });
+</script>
+<script type="module" src="live.js"></script>
+</body>
+</html>

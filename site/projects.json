@@ -1,0 +1,28 @@
+{
+  "user": "tarpetos",
+  "featured": [
+    {
+      "repo": "mimvox",
+      "name": "Mimvox",
+      "tagline": "local voice cloning and dubbing",
+      "bullets": [
+        "A fully local app for Windows, macOS and Linux that clones a voice, speaks 60+ languages and dubs videos, running speech models on NVIDIA, AMD and Apple GPUs.",
+        "Built entirely with AI coding agents (Claude Code): I define the product and the requirements, test on real machines and ship the releases."
+      ]
+    },
+    {
+      "repo": "fractique",
+      "name": "Fractique",
+      "tagline": "cross-platform fractal renderer in Rust",
+      "bullets": [
+        "One Rust codebase for desktop, Android, iOS (App Store) and web: GPU rendering with wgpu/WGSL shaders, bit-exact output across platforms verified in CI, plus a CLI, an HTTP render server (Docker) and an MCP server."
+      ]
+    }
+  ],
+  "promoteStars": 50,
+  "showTopic": "portfolio",
+  "hide": [
+    ".github"
+  ],
+  "activeDays": 120
+}

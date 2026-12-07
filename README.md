@@ -2,7 +2,7 @@
 
 Personal CV site, published by GitHub Pages at https://tarpetos.github.io/ (served at https://hevlich.com/).
 
-On every push to `main` and every 6 hours, GitHub Actions runs `scripts/build.mjs`, which fetches
+On every push to `master` and every 6 hours, GitHub Actions runs `scripts/build.mjs`, which fetches
 current data from the GitHub API and writes both the pre-rendered page (`_site/`) and `cv/generated/*.tex`.
 Then it compiles `cv/Taras_Hevlich_CV.tex` to PDF and publishes `_site/` with the PDF.
 In the browser, `site/live.js` refreshes the same numbers straight from the GitHub API.

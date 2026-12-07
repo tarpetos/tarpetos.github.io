@@ -1,27 +1,57 @@
 # tarpetos.github.io
 
-Personal CV site, published by GitHub Pages at https://tarpetos.github.io/ (served at https://hevlich.com/).
+CV site of Taras Hevlich, data engineer and Python backend developer.
 
-On every push to `master` and every 6 hours, GitHub Actions runs `scripts/build.mjs`, which fetches
-current data from the GitHub API and writes both the pre-rendered page (`_site/`) and `cv/generated/*.tex`.
-Then it compiles `cv/Taras_Hevlich_CV.tex` to PDF and publishes `_site/` with the PDF.
-In the browser, `site/live.js` refreshes the same numbers straight from the GitHub API.
+- Web: https://hevlich.com/ (mirror of https://tarpetos.github.io/)
+- PDF: https://tarpetos.github.io/Taras_Hevlich_CV.pdf
 
-What comes from GitHub:
-- the "Open-Source Projects" section of both the page and the PDF;
-- project images: the repo's social preview image (Settings → Social preview), fetched with GraphQL at build time;
-- stars, forks, release downloads, latest release and the "11.2026 – now" period of each project;
-- the numbers in `<span data-stat="repo.key">` placeholders (`stars`, `forks`, `downloads`, plus `total.stars`, `total.repos`);
-- "More on GitHub": public repos with the `portfolio` topic on GitHub (opt-in; the section is hidden while none have it);
-- any repo that reaches `promoteStars` (50) stars joins the featured projects on its own.
+The project section and the numbers on both the page and the PDF come from GitHub, so they stay
+current without editing the CV.
 
-Edit:
-- `site/projects.json`: featured projects with their hand-written text, hidden repos, star count that promotes a repo to featured;
-- `site/index.html`: the rest of the CV text;
-- `cv/Taras_Hevlich_CV.tex`: the rest of the PDF text. Its "Open-Source Projects" section and the
-  `\ghstat{mimvox.stars}`-style numbers come from `cv/generated/`, so run the build before compiling it.
+## How it works
 
-Build locally: `node scripts/build.mjs`, then serve `_site/` (for example `python3 -m http.server -d _site`).
+1. On every push to `master` and every 6 hours, GitHub Actions runs `scripts/build.mjs`.
+   It fetches repos, releases and preview images from the GitHub API, pre-renders the page into
+   `_site/` and writes `cv/generated/*.tex` for the PDF.
+2. The same workflow compiles `cv/Taras_Hevlich_CV.tex` to PDF and publishes `_site/` with it to GitHub Pages.
+3. In the browser, `site/live.js` asks the GitHub API for fresh numbers on every visit
+   (cached for 10 minutes) and updates them in place. If the API is unavailable, the built page stays as is.
 
-Do not add a CNAME file to this repo: a custom domain on the user site would also move the
-Mimvox and Fractique project sites (tarpetos.github.io/mimvox/, /fractique/) under it.
+`site/render.js` renders the project section for both the build and the browser, so they always match.
+
+## What comes from GitHub
+
+- **Featured projects** (Mimvox, Fractique): stars, forks, release downloads, latest release,
+  language and the "11.2026 – now" period. "now" changes to an end date after 120 days without a push.
+- **Project images**: each repo's social preview image (repo Settings → Social preview).
+- **Key numbers** in the header and summary: any `<span data-stat="...">` in `site/index.html`,
+  for example `mimvox.stars`, `mimvox.downloads`, `total.stars`. In the PDF the same values are
+  available as `\ghstat{mimvox.stars}`.
+- **New popular repos**: a repo that reaches 50 stars joins the featured projects on its own.
+- **More on GitHub**: smaller repos are opt-in. Add the `portfolio` topic to a repo and it appears as a card;
+  the section is hidden while no repo has the topic.
+
+## Editing
+
+| What | Where |
+| --- | --- |
+| Featured projects, their text, hidden repos, thresholds | `site/projects.json` |
+| Everything else on the web page | `site/index.html` |
+| Everything else in the PDF | `cv/Taras_Hevlich_CV.tex` |
+
+## Build locally
+
+```bash
+GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs
+python3 -m http.server -d _site
+```
+
+The token is optional; without it the build skips project images. Compiling the PDF locally needs
+TeX Live with `moderncv`, and the build has to run first because the `.tex` file reads `cv/generated/`.
+
+## Notes
+
+- Do not add a CNAME file: a custom domain on this user site would also move the project sites
+  (tarpetos.github.io/mimvox/, /fractique/) under it. hevlich.com is served by a proxy instead.
+- GitHub pauses scheduled workflows after 60 days without commits. A commit or a manual run
+  (Actions → Publish CV → Run workflow) turns the schedule back on.

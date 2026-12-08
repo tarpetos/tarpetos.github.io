@@ -1,5 +1,8 @@
 # Fetches fresh GitHub repo data, pre-renders site/ and the CV PDF (cv/Taras_Hevlich_CV.tex) with it,
-# and publishes both to GitHub Pages. Runs on every push and every hour to refresh the stats.
+# and publishes both to GitHub Pages.
+# Every push publishes. The hourly scheduled run is a quick check: it publishes only when the PDF
+# or the page would change (a number crossing a step such as 1.4k+ -> 1.5k+, a new release image,
+# a project added), so most scheduled runs finish in seconds without building the PDF.
 # One-time setup: Settings -> Pages -> Source: "GitHub Actions".
 name: Publish CV
 
@@ -17,11 +20,13 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
 
@@ -35,7 +40,20 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/build.mjs
 
+      - name: Compare with the live site
+        id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          live=$(curl -sf "https://tarpetos.github.io/fingerprint.txt?run=$GITHUB_RUN_ID" || true)
+          if [ "$EVENT" != schedule ] || [ "$live" != "$(cat _site/fingerprint.txt)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Nothing changed since the last deploy, skipping"
+          fi
+
       - name: Compile CV (LaTeX)
+        if: steps.diff.outputs.changed == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: Taras_Hevlich_CV.tex
@@ -43,15 +61,19 @@ jobs:
           latexmk_use_lualatex: false
 
       - name: Add PDF to site
+        if: steps.diff.outputs.changed == 'true'
         run: cp cv/Taras_Hevlich_CV.pdf _site/
 
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - if: steps.diff.outputs.changed == 'true'
+        uses: actions/configure-pages@v6
+      - if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
     needs: build
+    if: needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

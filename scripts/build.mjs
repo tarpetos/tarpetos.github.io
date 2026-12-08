@@ -1,7 +1,8 @@
 // Builds _site/ from site/: fetches the GitHub repos, releases and images, pre-renders the projects
 // section and the live numbers into index.html, and writes data.json for the browser.
 // Usage: GITHUB_TOKEN=... node scripts/build.mjs   (without a token: lower rate limits, no project images)
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { buildModel, renderProjects, renderUpdated, short } from "../site/render.js";
 
 const root = new URL("..", import.meta.url);
@@ -21,6 +22,16 @@ async function getAll(path) {
     items.push(...batch);
     if (batch.length < 100) return items;
   }
+}
+
+async function hashDir(dir) {
+  const hash = createHash("sha256");
+  const files = (await readdir(dir, { recursive: true, withFileTypes: true }))
+    .filter((e) => e.isFile() && !e.parentPath.includes("generated") && !e.name.endsWith(".pdf"))
+    .map((e) => new URL(e.name, new URL(e.parentPath.endsWith("/") ? `file://${e.parentPath}` : `file://${e.parentPath}/`)))
+    .sort((a, b) => a.href.localeCompare(b.href));
+  for (const f of files) hash.update(f.pathname.slice(dir.pathname.length)).update(await readFile(f));
+  return hash.digest("hex");
 }
 
 const repos = await getAll(`/users/${cfg.user}/repos?type=owner`);
@@ -58,15 +69,27 @@ const tex = (s) => String(s).replace(/[\\&%$#_{}~^]/g, (c) => ({
   "\\": "\\textbackslash{}", "~": "\\textasciitilde{}", "^": "\\textasciicircum{}",
 })[c] ?? "\\" + c).replace(/ ?– ?/g, "--");
 
+// The PDF rounds coarser than the web page (150 -> "150+"), so it changes, and gets rebuilt,
+// only when a number crosses a step, not on every new star or fork.
+const approx = (n) => (n < 100 ? String(n) : n < 1000 ? Math.floor(n / 10) * 10 + "+" : short(n));
+
 function renderLatex(model, cfg) {
-  const stats = Object.entries(model.stats)
+  const values = {};
+  for (const p of [...model.featured, ...model.others]) {
+    values[`${p.repo}.stars`] = approx(p.stars);
+    values[`${p.repo}.forks`] = approx(p.forks);
+    values[`${p.repo}.downloads`] = approx(p.downloads);
+  }
+  values["total.stars"] = model.stats["total.stars"];
+  values["total.repos"] = model.stats["total.repos"];
+  const stats = Object.entries(values)
     .map(([k, v]) => `\\expandafter\\def\\csname ghstat:${k}\\endcsname{${tex(v)}}`).join("\n");
   const entries = model.featured.map((p) => {
     const items = [];
     if (p.stars >= cfg.promoteStars) {
-      const parts = [`${short(p.stars)} GitHub stars`];
-      if (p.forks) parts.push(`${short(p.forks)} forks`);
-      if (p.downloads) parts.push(`${short(p.downloads)} downloads`);
+      const parts = [`${approx(p.stars)} GitHub stars`];
+      if (p.forks) parts.push(`${approx(p.forks)} forks`);
+      if (p.downloads) parts.push(`${approx(p.downloads)} downloads`);
       const list = parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0];
       items.push(`\\textbf{${tex(list)}.}`);
     }
@@ -100,4 +123,15 @@ await mkdir(out, { recursive: true });
 await cp(src, out, { recursive: true });
 await writeFile(new URL("index.html", out), html);
 await writeFile(new URL("data.json", out), JSON.stringify({ generated, extras }));
+// Everything a scheduled run would change in the published files, apart from numbers that the
+// page refreshes in the browser anyway. The workflow redeploys only when this differs from the live one.
+const fingerprint = createHash("sha256").update(JSON.stringify({
+  sources: await Promise.all(["site/", "cv/", "scripts/"].map((d) => hashDir(new URL(d, root)))),
+  pdf: latex,
+  layout: model.layout,
+  images: model.featured.map((p) => p.image),
+  periods: [...model.featured, ...model.others].map((p) => p.period),
+})).digest("hex");
+await writeFile(new URL("fingerprint.txt", out), fingerprint + "\n");
+console.log("Fingerprint", fingerprint);
 console.log(`Built _site: ${model.featured.length} featured, ${model.others.length} other projects`, model.stats);

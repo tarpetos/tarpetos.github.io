@@ -13,8 +13,12 @@ current without editing the CV.
 1. On every push to `master` and every hour, GitHub Actions runs `scripts/build.mjs`.
    It fetches repos, releases and preview images from the GitHub API, pre-renders the page into
    `_site/` and writes `cv/generated/*.tex` for the PDF.
-2. The same workflow compiles `cv/Taras_Hevlich_CV.tex` to PDF and publishes `_site/` with it to GitHub Pages.
-3. In the browser, `site/live.js` asks the GitHub API for fresh numbers on every visit
+2. A push always publishes. A scheduled run compares `_site/fingerprint.txt` with the live one and
+   publishes only if something visible changed: the PDF rounds its numbers (150 forks -> "150+",
+   1,411 stars -> "1.4k+"), so it changes only when a number crosses a step. Most hourly runs
+   therefore stop after a few seconds.
+3. To publish, the workflow compiles `cv/Taras_Hevlich_CV.tex` to PDF and deploys `_site/` with it to GitHub Pages.
+4. In the browser, `site/live.js` asks the GitHub API for fresh numbers on every visit
    (cached for 10 minutes) and updates them in place. If the API is unavailable, the built page stays as is.
 
 `site/render.js` renders the project section for both the build and the browser, so they always match.

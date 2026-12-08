@@ -10,7 +10,7 @@ current without editing the CV.
 
 ## How it works
 
-1. On every push to `master` and every 6 hours, GitHub Actions runs `scripts/build.mjs`.
+1. On every push to `master` and every hour, GitHub Actions runs `scripts/build.mjs`.
    It fetches repos, releases and preview images from the GitHub API, pre-renders the page into
    `_site/` and writes `cv/generated/*.tex` for the PDF.
 2. The same workflow compiles `cv/Taras_Hevlich_CV.tex` to PDF and publishes `_site/` with it to GitHub Pages.

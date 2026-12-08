@@ -25,6 +25,12 @@ export function short(n) {
   return Math.floor(n / 1000) + "k+";
 }
 
+// Only the apps: update manifests, checksums and macOS updates (.app.tar.gz) are not downloads of the app.
+const notApp = /(\.json|\.txt|\.sig|\.app\.tar\.gz)$/i;
+export function appDownloads(releases) {
+  return releases.reduce((s, r) => s + r.assets.reduce((a, x) => a + (notApp.test(x.name) ? 0 : x.download_count), 0), 0);
+}
+
 const exact = (n) => n.toLocaleString("en-US");
 const monthYear = (iso) => {
   const d = new Date(iso);

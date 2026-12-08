@@ -3,7 +3,7 @@
 // Usage: GITHUB_TOKEN=... node scripts/build.mjs   (without a token: lower rate limits, no project images)
 import { createHash } from "node:crypto";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { buildModel, renderProjects, renderUpdated, short } from "../site/render.js";
+import { appDownloads, buildModel, renderProjects, renderUpdated, short } from "../site/render.js";
 
 const root = new URL("..", import.meta.url);
 const src = new URL("site/", root);
@@ -47,7 +47,7 @@ for (const name of wanted) {
   if (!list.length) continue;
   const latest = list.find((r) => !r.prerelease) || list[0];
   Object.assign(extras[name], {
-    downloads: list.reduce((s, r) => s + r.assets.reduce((a, x) => a + x.download_count, 0), 0),
+    downloads: appDownloads(list),
     tag: latest.tag_name,
     date: latest.published_at,
   });

@@ -1,8 +1,8 @@
 // Refreshes the pre-rendered numbers and project list straight from the GitHub API,
 // so the page is current even between builds. On any failure the built page stays as is.
-import { buildModel, renderProjects, renderUpdated } from "./render.js";
+import { appDownloads, buildModel, renderProjects, renderUpdated } from "./render.js";
 
-const CACHE_KEY = "gh-live-v2";
+const CACHE_KEY = "gh-live-v3";
 const CACHE_MS = 10 * 60 * 1000; // unauthenticated API: 60 requests per hour per visitor
 
 async function getJson(url) {
@@ -24,7 +24,7 @@ async function loadLive(cfg, built) {
         .filter((r) => !r.draft);
       if (!list.length) return;
       const latest = list.find((r) => !r.prerelease) || list[0];
-      const downloads = list.reduce((s, r) => s + r.assets.reduce((a, x) => a + x.download_count, 0), 0);
+      const downloads = appDownloads(list);
       // Only the first 100 releases are counted here; the build counts all of them.
       Object.assign(extras[name], {
         downloads: Math.max(downloads, built.extras[name].downloads || 0), tag: latest.tag_name, date: latest.published_at,

@@ -25,7 +25,7 @@ current without editing the CV.
 
 ## What comes from GitHub
 
-- **Featured projects** (Mimvox, Fractique): stars, forks, release downloads, latest release,
+- **Featured projects** (Mimvox, Fractique): stars, forks, downloads of the apps (not update manifests, checksums or macOS updates), latest release,
   language and the "11.2026 – now" period. "now" changes to an end date after 120 days without a push.
 - **Project images**: each repo's social preview image (repo Settings → Social preview).
 - **Key numbers** in the header and summary: any `<span data-stat="...">` in `site/index.html`,

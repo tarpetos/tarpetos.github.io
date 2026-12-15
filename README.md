@@ -41,6 +41,7 @@ current without editing the CV.
 | --- | --- |
 | Featured projects, their text, hidden repos, thresholds | `site/projects.json` |
 | Everything else on the web page | `site/index.html` |
+| Site icon | `site/icon.svg`, `site/icon.png` |
 | Services, terms and privacy pages | `site/business.html`, `site/terms.html`, `site/privacy.html`, `site/page.css` |
 | Everything else in the PDF | `cv/Taras_Hevlich_CV.tex` |
 

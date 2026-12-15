@@ -1,0 +1,42 @@
+:root {
+  --bg: #ffffff; --surface: #f6f8fb; --fg: #18202e; --muted: #5b6577; --line: #e2e7ef; --accent: #2b5fd9;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116; --surface: #151a22; --fg: #e6e9ef; --muted: #98a1b2; --line: #252c38; --accent: #7aa2ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116; --surface: #151a22; --fg: #e6e9ef; --muted: #98a1b2; --line: #252c38; --accent: #7aa2ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+       font: 16px/1.62 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+       -webkit-font-smoothing: antialiased; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 24px 56px; }
+a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); font-size: .95rem; }
+nav a { color: var(--muted); }
+nav a:first-child { color: var(--fg); font-weight: 700; margin-right: auto; }
+nav a[aria-current] { color: var(--accent); font-weight: 600; }
+h1 { margin: 40px 0 0; font-size: 2.1rem; letter-spacing: -0.025em; line-height: 1.15; }
+h2 { margin: 36px 0 8px; font-size: 1.2rem; }
+h3 { margin: 0; font-size: 1.04rem; }
+p { margin: 10px 0 0; }
+ul { margin: 10px 0 0; padding-left: 1.2em; }
+li { margin: 5px 0; }
+.lead { font-size: 1.1rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
+.card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.card p { margin-top: 6px; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+dl { display: grid; grid-template-columns: 150px 1fr; gap: 8px 16px; margin: 14px 0 0; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+@media (max-width: 560px) {
+  h1 { font-size: 1.75rem; margin-top: 30px; }
+  nav a:first-child { width: 100%; }
+  dl { grid-template-columns: 1fr; gap: 0; }
+  dd { margin-bottom: 10px; }
+}

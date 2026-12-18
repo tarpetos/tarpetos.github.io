@@ -30,6 +30,8 @@ li { margin: 5px 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
 .card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .card p { margin-top: 6px; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+.button { display: inline-block; margin: 6px 0; padding: 8px 16px; border: 1px solid var(--accent); border-radius: 8px; font-weight: 600; }
+.form { margin-top: 14px; }
 dl { display: grid; grid-template-columns: 150px 1fr; gap: 8px 16px; margin: 14px 0 0; }
 dt { color: var(--muted); }
 dd { margin: 0; }

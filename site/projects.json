@@ -6,7 +6,7 @@
       "name": "Mimvox",
       "tagline": "local voice cloning and dubbing",
       "bullets": [
-        "A fully local app for Windows, macOS and Linux that clones a voice, speaks 60+ languages and dubs videos, running speech models on NVIDIA, AMD and Apple GPUs.",
+        "A fully local app for Windows, macOS and Linux that clones a voice, speaks 70 languages and dubs videos, running speech models on NVIDIA, AMD, Intel and Apple GPUs.",
         "Built entirely with AI coding agents (Claude Code): I define the product and the requirements, test on real machines and ship the releases."
       ]
     },
